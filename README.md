@@ -4,6 +4,16 @@
 
 ![Главное меню Детективного судоку](docs/screenshots/start.webp)
 
+<details>
+<summary>Другие игровые экраны</summary>
+
+![Каталог и фильтры дел](docs/screenshots/02-case-catalog.webp)
+
+![Интерактивное обучение](docs/screenshots/04-interactive-tutorial.webp)
+
+</details>
+
+
 ## Краткое описание
 
 Логическая браузерная игра: расставьте участников по уликам и установите виновника.
