@@ -8,6 +8,7 @@
  function tone(kind='place'){if(pauses.size||!DS.progress?.settings.sound||DS.progress.settings.volume===0)return;try{const ctx=soundContext&&soundContext.state!=='closed'?soundContext:(soundContext=new (window.AudioContext||window.webkitAudioContext)());ctx.resume().catch(()=>{});const osc=ctx.createOscillator(),gain=ctx.createGain(),entry={osc,gain};audio.add(entry);osc.type='sine';osc.frequency.value=kind==='check'?620:430;gain.gain.setValueAtTime(.055*(DS.progress.settings.volume??.6),ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.12);osc.connect(gain).connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+.13);osc.onended=()=>{audio.delete(entry);osc.disconnect();gain.disconnect();};}catch{}}
  async function init(){
   try{storage=localStorage;}catch{}
+  if (location.hostname.endsWith(".github.io") || location.hostname === "preview.invalid") return; // Static demo
   if(['localhost','127.0.0.1'].includes(location.hostname)&&!new URLSearchParams(location.search).has('yandex')||location.protocol==='file:')return;
   try{
    await timeout(new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='/sdk.js';script.onload=resolve;script.onerror=reject;document.head.append(script);}));
